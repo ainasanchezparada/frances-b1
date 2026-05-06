@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Francés B1 - Entrenador Final</title>
+
+<style>
+body {font-family: Arial; background:#f4f6fb; padding:15px;}
+.card {background:white; padding:15px; margin:10px 0; border-radius:12px;}
+button {padding:10px; background:#3498db; color:white; border:none; margin-top:5px;}
+textarea, input {width:100%; margin-top:5px;}
+.correct{color:green;}
+.error{color:red;}
+</style>
+</head>
+
+<body>
+
+<h2>🇫🇷 Entrenador B1 – 30 días</h2>
+<div id="day"></div>
+
+<!-- GRAMÁTICA -->
+<div class="card">
+<h3>📘 Gramática</h3>
+<p id="gQ"></p>
+<input id="gA">
+<button onclick="checkG()">Corregir</button>
+<p id="gR"></p>
+</div>
+
+<!-- VOCABULARIO -->
+<div class="card">
+<h3>👕 Vocabulario</h3>
+<p id="vQ"></p>
+<input id="vA">
+<button onclick="checkV()">Corregir</button>
+<p id="vR"></p>
+</div>
+
+<!-- TRADUCCIÓN -->
+<div class="card">
+<h3>🌍 Traducción</h3>
+<p id="tQ"></p>
+<input id="tA">
+<button onclick="checkT()">Corregir</button>
+<p id="tR"></p>
+</div>
+
+<!-- LECTURA -->
+<div class="card">
+<h3>📖 Lectura</h3>
+<p id="rText"></p>
+<p id="rQ"></p>
+<input id="rA">
+<button onclick="checkR()">Corregir</button>
+<p id="rR"></p>
+</div>
+
+<!-- LISTENING -->
+<div class="card">
+<h3>🎧 Listening</h3>
+<audio controls>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+<p>¿Es música o conversación?</p>
+<input id="lA">
+<button onclick="checkL()">Corregir</button>
+<p id="lR"></p>
+</div>
+
+<!-- IMAGEN -->
+<div class="card">
+<h3>📸 Descripción de imagen</h3>
+<img src="https://picsum.photos/300" width="100%">
+<textarea id="imgDesc"></textarea>
+<button onclick="checkImage()">Corregir</button>
+<p id="imgResult"></p>
+</div>
+
+<!-- OPINIÓN -->
+<div class="card">
+<h3>💬 Opinión</h3>
+<p id="opQ"></p>
+<textarea id="opA"></textarea>
+<button onclick="checkOpinion()">Corregir</button>
+<p id="opR"></p>
+</div>
+
+<!-- REDACCIÓN -->
+<div class="card">
+<h3>✍️ Redacción</h3>
+<p id="wQ"></p>
+<textarea id="wA"></textarea>
+<button onclick="checkW()">Corregir</button>
+<p id="wR"></p>
+</div>
+
+<script>
+
+// DÍA
+let day = Math.floor(Date.now()/(1000*60*60*24))%30;
+document.getElementById("day").innerHTML = "📅 Día "+(day+1);
+
+// GRAMÁTICA
+const grammar = [
+{q:"Je ___ (aller)",a:"vais",exp:"aller es irregular"},
+{q:"Hier, j'___ (manger)",a:"ai mangé",exp:"passé composé"},
+{q:"Nous ___ (finir)",a:"finissons",exp:"plural IR"},
+{q:"Je ___ (être)",a:"suis",exp:"être irregular"}
+];
+let g = grammar[day % grammar.length];
+gQ.innerText = g.q;
+
+function checkG(){
+let u=gA.value.toLowerCase();
+gR.innerHTML = u.includes(g.a)
+? "<span class='correct'>✅</span>"
+: `<span class='error'>❌</span> ${g.a}<br>${g.exp}`;
+}
+
+// VOCABULARIO ROPA
+const vocab = [
+{q:"abrigo",a:"manteau"},
+{q:"zapatos",a:"chaussures"},
+{q:"vestido",a:"robe"},
+{q:"falda",a:"jupe"},
+{q:"camiseta",a:"t-shirt"}
+];
+let v = vocab[day % vocab.length];
+vQ.innerText = "Traduce: "+v.q;
+
+function checkV(){
+let u=vA.value.toLowerCase();
+vR.innerHTML = u.includes(v.a)
+? "<span class='correct'>✅</span>"
+: `<span class='error'>❌</span> ${v.a}`;
+}
+
+// TRADUCCIÓN
+const translate = [
+{q:"Yo llevo un abrigo",a:"je porte un manteau"},
+{q:"Ella compra zapatos",a:"elle achète des chaussures"}
+];
+let t = translate[day % translate.length];
+tQ.innerText = t.q;
+
+function checkT(){
+let u=tA.value.toLowerCase();
+tR.innerHTML = u.includes(t.a)
+? "<span class='correct'>✅</span>"
+: `<span class='error'>❌</span> ${t.a}`;
+}
+
+// LECTURA
+let rText = "Marie travaille dans un café.";
+rText = rText;
+document.getElementById("rText").innerText = rText;
+document.getElementById("rQ").innerText = "¿Dónde trabaja?";
+
+function checkR(){
+let u=rA.value.toLowerCase();
+rR.innerHTML = u.includes("café")
+? "<span class='correct'>✅</span>"
+: "<span class='error'>❌ café</span>";
+}
+
+// LISTENING
+function checkL(){
+let u=lA.value.toLowerCase();
+lR.innerHTML = u.includes("música")
+? "<span class='correct'>✅</span>"
+: "<span class='error'>❌ música</span>";
+}
+
+// IMAGEN
+function checkImage(){
+let txt=imgDesc.value.toLowerCase();
+let score=10,fb=[];
+if(!txt.includes("il y a") && !txt.includes("je vois")) {score-=2;fb.push("empieza con il y a / je vois");}
+if(!txt.includes("je pense")) {score-=1;fb.push("añade opinión");}
+if(txt.length<50){score-=2;fb.push("muy corto");}
+imgResult.innerHTML=`Nota ${score}/10<br>${fb.join("<br>")}`;
+}
+
+// OPINIÓN
+const opinionQs=[
+"¿Ciudad o campo?",
+"¿Viajar es importante?",
+"¿Redes sociales buenas?"
+];
+let op=opinionQs[day%opinionQs.length];
+opQ.innerText=op;
+
+function checkOpinion(){
+let txt=opA.value.toLowerCase();
+let score=10,fb=[];
+if(!txt.includes("je pense")){score-=2;fb.push("usa je pense");}
+if(!txt.includes("parce que")){score-=2;fb.push("usa parce que");}
+if(!txt.includes("mais")){score-=1;fb.push("usa contraste");}
+opR.innerHTML=`Nota ${score}/10<br>${fb.join("<br>")}`;
+}
+
+// REDACCIÓN
+const writing=[
+"Describe tu ciudad",
+"Tu último viaje",
+"Tu rutina"
+];
+let w=writing[day%writing.length];
+wQ.innerText=w;
+
+function checkW(){
+let txt=wA.value.toLowerCase();
+let score=10,fb=[];
+if(!txt.includes("je")){score-=2;fb.push("usa je");}
+if(!txt.includes("et")){score-=1;fb.push("usa conectores");}
+if(txt.length<60){score-=2;fb.push("muy corto");}
+wR.innerHTML=`Nota ${score}/10<br>${fb.join("<br>")}`;
+}
+
+</script>
+
+</body>
+</html>
